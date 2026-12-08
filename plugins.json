@@ -1,0 +1,55 @@
+{
+  "format": "omarchy-config-plugins",
+  "version": 1,
+  "plugins": [
+    {
+      "id": "crmne.mpris",
+      "name": "Media Controls + Album Art",
+      "version": "1.1.1",
+      "commit": "316c65e8719021b177b9f22e77a3356c8fa37134",
+      "source": "https://github.com/crmne/omarchy-mpris.git"
+    },
+    {
+      "id": "dejan94.todos",
+      "name": "Список задач",
+      "version": "1.4.0",
+      "commit": "1cc889dd6716ad65ca501e5eb04b25b9fe5d5d58",
+      "source": "https://github.com/dejan994/omarchy-priority-todos.git"
+    },
+    {
+      "id": "io.github.sirjul1337.lock-explorer",
+      "name": "Lock Screen Explorer",
+      "version": "2.1.0",
+      "commit": "830c1809c9ffb9d41ac5e9c8a7222bdd83b389ff",
+      "source": "https://github.com/SirJul1337/omarchy-lock-explorer"
+    },
+    {
+      "id": "njpatel.omapager",
+      "name": "Omapager",
+      "version": "1.1.1",
+      "commit": "c389e73516828d18f26e8efec2127c0c3dc3cb97",
+      "source": "https://github.com/omacom/omapager"
+    },
+    {
+      "id": "pretty.omagen",
+      "name": "Omagen",
+      "version": "2.0.0",
+      "commit": "1850265247a8b522332dbf907c09e983402cb0b0",
+      "source": "https://github.com/prettyletto/omagen"
+    },
+    {
+      "id": "tmn73.calendar",
+      "name": "Calendar",
+      "version": "0.9.6",
+      "commit": "82c44230d37e224fd9ba9f0d101094eaf17e50c0",
+      "source": "https://github.com/tmn73/omarchy-calendar"
+    },
+    {
+      "id": "zeru.portwatch",
+      "name": "Port Watch",
+      "version": "1.0.0",
+      "commit": "79d9d3705e4712edd51d5cd97ac3212899adde5a",
+      "source": "https://github.com/ZerubbabelT/portwatch"
+    }
+  ]
+}

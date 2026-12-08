@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Toggle us/ru once per key combo (debounce) and sync every typed keyboard
+# plus the fcitx virtual device so the bar label matches what apps receive.
+set -euo pipefail
+
+export HYPRLAND_INSTANCE_SIGNATURE="${HYPRLAND_INSTANCE_SIGNATURE:-}"
+
+python3 - <<'PY'
+import json, os, re, subprocess, time
+from pathlib import Path
+
+state_dir = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
+lock_path = state_dir / "switch-kb-layout.lock"
+stamp_path = state_dir / "switch-kb-layout.ts"
+log_path = Path("/tmp/switch-kb-layout.log")
+debounce_s = 0.45
+
+def log(msg: str) -> None:
+    with log_path.open("a", encoding="utf-8") as f:
+        f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
+
+# Exclusive lock: a second Alt+Shift within the window exits quietly.
+lock_fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o644)
+try:
+    import fcntl
+    fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError:
+    log("skip: locked")
+    raise SystemExit(0)
+
+now = time.monotonic()
+try:
+    last = float(stamp_path.read_text().strip())
+except Exception:
+    last = 0.0
+if now - last < debounce_s:
+    log(f"skip: debounce ({now - last:.3f}s)")
+    raise SystemExit(0)
+stamp_path.write_text(f"{now}\n")
+
+skip = re.compile(
+    r"^(power-button|sleep-button|lid-switch|video-bus)"
+    r"|consumer-control|system-control"
+)
+# Keep fcitx virtual in sync — skipping it left apps on US while the bar showed RU.
+
+raw = subprocess.check_output(["hyprctl", "devices", "-j"], text=True)
+keyboards = json.loads(raw)["keyboards"]
+candidates = [k for k in keyboards if not skip.search(k["name"])]
+if not candidates:
+    log("skip: no keyboards")
+    raise SystemExit(0)
+
+preferred = [k for k in candidates if k["name"].endswith("-keyboard") or k["name"] == "compx-mchose-2.4g-wireless-keyboard"]
+if not preferred:
+    preferred = [k for k in candidates if "keyboard" in k["name"] and not k["name"].startswith("hl-virtual")]
+source = preferred[0] if preferred else max(candidates, key=lambda k: k.get("active_layout_index") or 0)
+
+layouts = [p for p in str(source.get("layout") or "us,ru").split(",") if p]
+n = max(len(layouts), 2)
+cur = int(source.get("active_layout_index") or 0)
+next_idx = (cur + 1) % n
+log(f"source={source['name']} {cur}->{next_idx} sync={len(candidates)}")
+
+for k in candidates:
+    subprocess.run(
+        ["hyprctl", "switchxkblayout", k["name"], str(next_idx)],
+        check=False,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+PY
