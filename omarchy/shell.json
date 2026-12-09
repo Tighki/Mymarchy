@@ -5,16 +5,7 @@
     "layout": {
       "center": [
         {
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "tmn73.calendar",
-          "verticalFormat": "HH\n—\nmm"
-        },
-        {
           "id": "omarchy.weather"
-        },
-        {
-          "id": "crmne.mpris"
         },
         {
           "id": "omarchy.system-update"
@@ -24,6 +15,12 @@
       "centerEnd": [
         {
           "id": "njpatel.omapager"
+        },
+        {
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "tmn73.calendar",
+          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "left": [
@@ -42,13 +39,16 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "zeru.portwatch"
+        },
+        {
           "id": "dejan94.todos"
         },
         {
-          "id": "gladimdim.config-sync"
+          "id": "crmne.mpris"
         },
         {
-          "id": "zeru.portwatch"
+          "id": "gladimdim.config-sync"
         },
         {
           "id": "omarchy.agents"

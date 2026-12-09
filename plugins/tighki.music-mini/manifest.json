@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tighki.music-mini",
+  "name": "Music Mini",
+  "version": "1.0.0",
+  "author": "tighki",
+  "description": "Album art with previous, play/pause and next",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "Music Mini",
+    "description": "Album art, previous, play/pause, next",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  }
+}

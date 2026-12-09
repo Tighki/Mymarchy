@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tighki.todo",
+  "name": "To-do",
+  "version": "1.0.0",
+  "author": "tighki",
+  "description": "A small to-do list in the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "To-do",
+    "description": "Checklist with add, complete and remove",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

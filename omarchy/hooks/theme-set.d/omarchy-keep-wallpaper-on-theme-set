@@ -1,0 +1,35 @@
+#!/bin/bash
+
+# A wallpaper dropped in ~/.config/omarchy/backgrounds stays up when the theme
+# changes. A wallpaper that belongs to a theme is left for that theme to replace.
+
+set -u
+
+PIN="$HOME/.local/state/omarchy/wallpaper-keep"
+STATE="$HOME/.local/state/omarchy/live-wallpaper"
+
+[[ -s $PIN/kind && -s $PIN/path ]] || exit 0
+kind=$(<"$PIN/kind")
+path=$(<"$PIN/path")
+[[ -f $path ]] || exit 0
+
+current=$(readlink -f "$HOME/.local/state/omarchy/current/background" 2>/dev/null || true)
+
+if [[ $kind == image ]]; then
+  [[ $current == "$(readlink -f "$path")" ]] && exit 0
+  omarchy theme bg set "$path" >/dev/null 2>&1 || true
+  exit 0
+fi
+
+[[ $kind == video ]] || exit 0
+[[ -s $PIN/poster ]] || exit 0
+poster=$(<"$PIN/poster")
+[[ -f $poster ]] || exit 0
+[[ $current == "$(readlink -f "$poster")" ]] && exit 0
+
+omarchy theme bg set "$poster" >/dev/null 2>&1 || exit 0
+mkdir -p "$STATE"
+printf '%s\n' "$path" >"$STATE/video"
+printf '%s\n' "$poster" >"$STATE/poster"
+printf '%s\n' "$poster" >"$STATE/expected"
+omarchy-shell -q tenzin.live-wallpaper play "$path" 0 || true
