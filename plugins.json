@@ -31,13 +31,6 @@
       "source": "https://github.com/omacom/omapager"
     },
     {
-      "id": "pretty.omagen",
-      "name": "Omagen",
-      "version": "2.0.0",
-      "commit": "1850265247a8b522332dbf907c09e983402cb0b0",
-      "source": "https://github.com/prettyletto/omagen"
-    },
-    {
       "id": "tmn73.calendar",
       "name": "Calendar",
       "version": "0.9.6",

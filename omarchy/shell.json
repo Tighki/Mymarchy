@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "opaque",
+    "background": "glassy",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
@@ -42,16 +42,13 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "dejan94.todos"
+        },
+        {
           "id": "gladimdim.config-sync"
         },
         {
           "id": "zeru.portwatch"
-        },
-        {
-          "id": "pretty.omagen"
-        },
-        {
-          "id": "dejan94.todos"
         },
         {
           "id": "omarchy.agents"
