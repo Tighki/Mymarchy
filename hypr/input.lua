@@ -9,7 +9,8 @@
 hl.config({
   input = {
     kb_layout = "us,ru",
-    kb_options = "compose:caps",
+    -- Caps Lock stays Caps Lock; Shift+Caps is Compose (Omarchy stock).
+    kb_options = "omarchy:shift_caps_compose",
   },
 })
 
@@ -25,5 +26,3 @@ hl.config({
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
 
--- Keep Russian layout switch on Alt + Shift (Caps compose kept from stock).
-hl.config({ input = { kb_options = "omarchy:shift_caps_compose,grp:alt_shift_toggle" } })

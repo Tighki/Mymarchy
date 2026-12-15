@@ -1,11 +1,20 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "opaque",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
         {
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
+        },
+        {
           "id": "omarchy.weather"
+        },
+        {
+          "id": "crmne.mpris"
         },
         {
           "id": "omarchy.system-update"
@@ -15,12 +24,6 @@
       "centerEnd": [
         {
           "id": "njpatel.omapager"
-        },
-        {
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "tmn73.calendar",
-          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "left": [
@@ -39,16 +42,13 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "zeru.portwatch"
-        },
-        {
           "id": "dejan94.todos"
         },
         {
-          "id": "crmne.mpris"
+          "id": "gladimdim.config-sync"
         },
         {
-          "id": "gladimdim.config-sync"
+          "id": "zeru.portwatch"
         },
         {
           "id": "omarchy.agents"
@@ -69,19 +69,17 @@
           "id": "omarchy.monitor"
         },
         {
-          "id": "omarchy.power"
+          "id": "omarchy.power",
+          "showPercentage": true
         }
       ],
       "tray": []
     },
     "position": "top"
   },
-  "cloneSourceRestores": [
-    "io.github.sirjul1337.lock-explorer"
-  ],
   "disabledPlugins": [
-    "omarchy.lock",
-    "omarchy.notifications"
+    "omarchy.notifications",
+    "omarchy.lock"
   ],
   "dock": {
     "visibility": "hidden"
@@ -92,8 +90,15 @@
   },
   "plugins": [
     {
-      "id": "io.github.sirjul1337.lock-explorer"
+      "id": "io.github.sirjul1337.lock-explorer",
+      "design": "poster",
+      "openAs": "panel",
+      "tourSeen": true,
+      "avatar": "/home/tighki/Downloads/photo_2025-12-22_01-28-15.jpg"
     }
   ],
-  "version": 1
+  "version": 1,
+  "cloneSourceRestores": [
+    "io.github.sirjul1337.lock-explorer"
+  ]
 }

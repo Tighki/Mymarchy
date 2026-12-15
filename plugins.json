@@ -38,6 +38,13 @@
       "source": "https://github.com/omacom/omapager"
     },
     {
+      "id": "nosignal.motion-wallpaper",
+      "name": "Motion Wallpaper",
+      "version": "0.4.1",
+      "commit": "b628d30f7257b6c54c10ca86f6b06c4480003313",
+      "source": "https://github.com/28allday/Motion-Wallpaper-Omarchy.git"
+    },
+    {
       "id": "tenzin.live-wallpaper",
       "name": "Live Wallpaper",
       "version": "3.0.16",
