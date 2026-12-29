@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tighki.vms",
+  "name": "Virtual Machines",
+  "version": "1.0.0",
+  "author": "tighki",
+  "description": "Shows Lima and Incus virtual machines in the bar and starts stopped ones",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "Virtual Machines",
+    "description": "Lima and Incus VMs with a one-click start for stopped machines",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

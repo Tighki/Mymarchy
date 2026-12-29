@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "opaque",
+    "background": "glassy",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
@@ -14,13 +14,14 @@
           "id": "omarchy.weather"
         },
         {
-          "id": "crmne.mpris"
-        },
-        {
           "id": "omarchy.system-update"
         }
       ],
-      "centerBegin": [],
+      "centerBegin": [
+        {
+          "id": "crmne.mpris"
+        }
+      ],
       "centerEnd": [
         {
           "id": "njpatel.omapager"
@@ -42,13 +43,16 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "tighki.vms"
+        },
+        {
+          "id": "zeru.portwatch"
+        },
+        {
           "id": "dejan94.todos"
         },
         {
           "id": "gladimdim.config-sync"
-        },
-        {
-          "id": "zeru.portwatch"
         },
         {
           "id": "omarchy.agents"
@@ -77,11 +81,16 @@
     },
     "position": "top"
   },
+  "cloneSourceRestores": [
+    "io.github.sirjul1337.lock-explorer"
+  ],
   "disabledPlugins": [
     "omarchy.notifications",
     "omarchy.lock"
   ],
   "dock": {
+    "background": "glassy",
+    "position": "bottom",
     "visibility": "hidden"
   },
   "idle": {
@@ -90,15 +99,12 @@
   },
   "plugins": [
     {
-      "id": "io.github.sirjul1337.lock-explorer",
+      "avatar": "/home/tighki/Downloads/photo_2025-12-22_01-28-15.jpg",
       "design": "poster",
+      "id": "io.github.sirjul1337.lock-explorer",
       "openAs": "panel",
-      "tourSeen": true,
-      "avatar": "/home/tighki/Downloads/photo_2025-12-22_01-28-15.jpg"
+      "tourSeen": true
     }
   ],
-  "version": 1,
-  "cloneSourceRestores": [
-    "io.github.sirjul1337.lock-explorer"
-  ]
+  "version": 1
 }
