@@ -38,25 +38,11 @@
       "source": "https://github.com/omacom/omapager"
     },
     {
-      "id": "nosignal.motion-wallpaper",
-      "name": "Motion Wallpaper",
-      "version": "0.4.1",
-      "commit": "b628d30f7257b6c54c10ca86f6b06c4480003313",
-      "source": "https://github.com/28allday/Motion-Wallpaper-Omarchy.git"
-    },
-    {
       "id": "tenzin.live-wallpaper",
       "name": "Live Wallpaper",
       "version": "3.1.0",
       "commit": "4cac8bb3c0e6fbeb53710de8f5cfa0403751c4d2",
       "source": "https://github.com/yesheytenzin/live-wallpaper.git"
-    },
-    {
-      "id": "tmn73.calendar",
-      "name": "Calendar",
-      "version": "0.10.0",
-      "commit": "ef3d70809090e005ff4a3546db91ebe50eeaadb1",
-      "source": "https://github.com/tmn73/omarchy-calendar"
     },
     {
       "id": "zeru.portwatch",
