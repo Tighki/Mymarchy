@@ -27,7 +27,7 @@
       "id": "nertwork.drawer",
       "name": "Bar Drawer",
       "version": "1.0.0",
-      "commit": "b464dd5f5498dc5435c0c38a0860d56c48349ad3",
+      "commit": "fe4033f5969c343b8d8fe7e4ba713d466775a6a1",
       "source": "https://github.com/nertwork/omarchy-drawer.git"
     },
     {
@@ -47,8 +47,8 @@
     {
       "id": "tenzin.live-wallpaper",
       "name": "Live Wallpaper",
-      "version": "3.0.16",
-      "commit": "e90fe57b8ac87cd9bb95088151fe7b0403ea9b58",
+      "version": "3.1.0",
+      "commit": "4cac8bb3c0e6fbeb53710de8f5cfa0403751c4d2",
       "source": "https://github.com/yesheytenzin/live-wallpaper.git"
     },
     {
