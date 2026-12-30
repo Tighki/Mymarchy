@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "none",
+    "background": "glassy",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
@@ -46,6 +46,9 @@
           "id": "tighki.wireguard"
         },
         {
+          "id": "gladimdim.config-sync"
+        },
+        {
           "id": "tighki.vms"
         },
         {
@@ -53,9 +56,6 @@
         },
         {
           "id": "dejan94.todos"
-        },
-        {
-          "id": "gladimdim.config-sync"
         },
         {
           "id": "omarchy.agents"
