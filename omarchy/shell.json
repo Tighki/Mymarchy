@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "none",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
@@ -41,6 +41,9 @@
         },
         {
           "id": "omarchy.tray"
+        },
+        {
+          "id": "tighki.wireguard"
         },
         {
           "id": "tighki.vms"

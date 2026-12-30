@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+# Link the videos in ~/.config/omarchy/backgrounds/_live into the theme that
+# was just activated, so they show up in the stock background picker.
+exec "$HOME/.local/bin/omarchy-live-backgrounds" "${1:-}"

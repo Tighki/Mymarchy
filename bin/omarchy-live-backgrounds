@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+# Mirror videos from ~/.config/omarchy/backgrounds/_live into the active
+# theme's user background folder as symlinks, so the stock Omarchy background
+# picker and `omarchy theme bg next` see them.
+#
+# Usage: omarchy-live-backgrounds [--apply] [theme-slug]
+#
+#   --apply   After syncing, if a video was newly added to _live, wait until
+#             it is fully written and make it the current background through
+#             `omarchy theme bg set` (native video wallpaper via owe).
+#   theme     Theme to sync into; defaults to Omarchy's current theme.
+
+set -u
+
+APPLY=0
+if [[ ${1:-} == "--apply" ]]; then
+  APPLY=1
+  shift
+fi
+
+LIVE_DIR="$HOME/.config/omarchy/backgrounds/_live"
+STATE_THEME="$HOME/.local/state/omarchy/current/theme.name"
+STATE_DIR="$HOME/.local/state/omarchy/live-backgrounds"
+KNOWN="$STATE_DIR/known"
+THEME="${1:-}"
+
+if [[ -z $THEME && -f $STATE_THEME ]]; then
+  THEME=$(head -c 128 "$STATE_THEME" | tr -d '\r\n')
+fi
+
+shopt -s nullglob nocaseglob
+
+declare -A prev=() cur=() new=()
+
+if (( APPLY )); then
+  mkdir -p "$STATE_DIR" 2>/dev/null || true
+  if [[ -f $KNOWN && ! -L $KNOWN ]]; then
+    while IFS= read -r -d '' name; do
+      prev["$name"]=1
+    done <"$KNOWN"
+  fi
+fi
+
+# Collect the videos currently in _live.
+for src in "$LIVE_DIR"/*.{mp4,m4v,mov,webm,mkv,avi,gif}; do
+  [[ -f $src && ! -L $src ]] || continue
+  base=$(basename -- "$src")
+  cur["$base"]="$src"
+  if (( APPLY )); then
+    [[ -n ${prev["$base"]+x} ]] || new["$base"]=1
+  fi
+done
+
+# ---- sync into the active theme's background folder ------------------------
+
+if [[ -n $THEME && $THEME != "_live" && $THEME =~ ^[A-Za-z0-9._-]+$ ]]; then
+  TARGET_DIR="$HOME/.config/omarchy/backgrounds/$THEME"
+  mkdir -p "$TARGET_DIR" || exit 1
+
+  for base in "${!cur[@]}"; do
+    src=${cur["$base"]}
+    dst="$TARGET_DIR/$base"
+
+    if [[ -L $dst ]]; then
+      # Already linked; repoint if the target moved or is wrong.
+      if [[ $(readlink -- "$dst") != "$src" ]]; then
+        ln -sfn -- "$src" "$dst" 2>/dev/null || true
+      fi
+    elif [[ ! -e $dst ]]; then
+      ln -s -- "$src" "$dst" 2>/dev/null || true
+    fi
+    # A real file with the same name in the theme folder is left alone.
+  done
+
+  # Drop our symlinks for videos that no longer exist in _live.
+  for dst in "$TARGET_DIR"/*; do
+    [[ -L $dst ]] || continue
+    link=$(readlink -- "$dst")
+    [[ $link == "$LIVE_DIR/"* ]] || continue
+    base=$(basename -- "$dst")
+    [[ -n ${cur["$base"]+x} ]] || rm -f -- "$dst"
+  done
+fi
+
+# ---- optional: make a newly dropped video the wallpaper --------------------
+
+(( APPLY )) || exit 0
+
+# Remember the current set for the next invocation.
+tmp=$(mktemp -p "$STATE_DIR" .known.XXXXXX) || tmp=""
+if [[ -n $tmp ]]; then
+  for base in "${!cur[@]}"; do
+    printf '%s\0' "$base" >&3
+  done 3>"$tmp"
+  mv -f -- "$tmp" "$KNOWN"
+fi
+
+(( ${#new[@]} > 0 )) || exit 0
+
+is_playable() {
+  [[ -n $(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 -- "$1" 2>/dev/null) ]]
+}
+
+# Snapshot of the new files: "path size mtime".
+snapshot() {
+  local base
+  for base in "${!new[@]}"; do
+    stat -Lc '%n %s %Y' -- "${cur["$base"]}" 2>/dev/null || true
+  done | sort
+}
+
+# Wait until every new file has stopped changing, then make sure it is a
+# readable video. A long copy simply times out and leaves the current
+# background alone; the file is already listed in the picker either way.
+stable_since=""
+prev_snap=$(snapshot)
+if [[ -z $prev_snap ]]; then
+  exit 0
+fi
+
+for (( i = 0; i < 60; i++ )); do
+  sleep 1
+  snap=$(snapshot)
+  if [[ $snap == "$prev_snap" ]]; then
+    # Stable for a full second; require one more identical second.
+    sleep 1
+    snap2=$(snapshot)
+    if [[ $snap2 == "$snap" ]]; then
+      stable_since=$snap
+      break
+    fi
+  fi
+  prev_snap=$snap
+done
+[[ -n $stable_since ]] || exit 0
+
+# Choose the newest of the newly added files that is actually playable.
+best="" best_mtime=-1
+for base in "${!new[@]}"; do
+  src=${cur["$base"]}
+  is_playable "$src" || continue
+  mtime=$(stat -Lc '%Y' -- "$src" 2>/dev/null || echo 0)
+  if (( mtime > best_mtime )) || [[ $mtime == "$best_mtime" && $src > $best ]]; then
+    best=$src
+    best_mtime=$mtime
+  fi
+done
+
+[[ -n $best ]] || exit 0
+omarchy theme bg set "$best" >/dev/null 2>&1 || exit 0

@@ -1,0 +1,20 @@
+{
+  "title": "WireGuard",
+  "connected": "Подключено",
+  "disconnected": "Отключено",
+  "connecting": "Подключение…",
+  "disconnecting": "Отключение…",
+  "connect": "Подключить",
+  "disconnect": "Отключить",
+  "refresh": "Обновить",
+  "meta.counts": "Подключено: %1 · Отключено: %2",
+  "empty": "В NetworkManager нет профилей WireGuard",
+  "empty.hint": "Импорт конфига: nmcli connection import type wireguard file <путь>",
+  "empty.unavailable": "NetworkManager недоступен",
+  "error.scan": "NetworkManager: %1",
+  "tooltip.up": "WireGuard — подключено: %1",
+  "tooltip.down": "WireGuard — отключено",
+  "tooltip.empty": "WireGuard — нет профилей",
+  "tooltip.busy": "WireGuard — %1…",
+  "notify.failed": "Не удалось переключить %1: %2"
+}

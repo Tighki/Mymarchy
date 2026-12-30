@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tighki.wireguard",
+  "name": "WireGuard",
+  "version": "1.0.0",
+  "author": "tighki",
+  "description": "Shows NetworkManager WireGuard VPN profiles in the bar and connects or disconnects them in one click",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "WireGuard",
+    "description": "WireGuard VPN status with one-click connect and disconnect",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

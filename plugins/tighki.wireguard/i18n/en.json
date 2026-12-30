@@ -1,0 +1,20 @@
+{
+  "title": "WireGuard",
+  "connected": "Connected",
+  "disconnected": "Disconnected",
+  "connecting": "Connecting…",
+  "disconnecting": "Disconnecting…",
+  "connect": "Connect",
+  "disconnect": "Disconnect",
+  "refresh": "Refresh",
+  "meta.counts": "Connected: %1 · Disconnected: %2",
+  "empty": "No WireGuard profiles in NetworkManager",
+  "empty.hint": "Import a config: nmcli connection import type wireguard file <path>",
+  "empty.unavailable": "NetworkManager is not available",
+  "error.scan": "NetworkManager: %1",
+  "tooltip.up": "WireGuard — connected: %1",
+  "tooltip.down": "WireGuard — disconnected",
+  "tooltip.empty": "WireGuard — no profiles",
+  "tooltip.busy": "WireGuard — %1…",
+  "notify.failed": "Couldn't switch %1: %2"
+}
